@@ -94,7 +94,12 @@ export function KomaTopSpin({
       const i = s.tops.length
       s.tops.push({ x: SIDE + ((w - SIDE * 2) * (i + 0.5)) / n, vx: 0, y: 0, vy: 0, spin: 0, turn: i, lean: 0.72, side: i % 2 ? -1 : 1, phase: 0, roll: 0 })
     }
-    if (s.who >= n) s.held = false
+    if (s.who >= n) {
+      // the top the string belonged to is gone, so drop the string with it
+      s.held = false
+      s.loose = 0
+      s.who = 0
+    }
 
     const o = s.tops[s.who]
     if (s.held) {
